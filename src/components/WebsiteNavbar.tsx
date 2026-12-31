@@ -133,15 +133,6 @@ export function WebsiteNavbar({
             <Download className="h-4 w-4 text-emerald-500" />
             Télécharger (Win · Linux · Mac)
           </button>
-
-          <button
-            type="button"
-            onClick={() => onOpenCheckout(DEFAULT_PLAN)}
-            className="flex items-center gap-2 rounded-xl bg-[#22d07a] px-4 py-2 text-xs font-bold text-[#08150f] shadow-md hover:bg-[#32df89] transition-all cursor-pointer"
-          >
-            Acheter maintenant
-            <ChevronRight className="h-3.5 w-3.5" />
-          </button>
         </div>
 
         {/* Mobile menu button */}
@@ -220,16 +211,6 @@ export function WebsiteNavbar({
               >
                 <Download className="h-4 w-4 text-emerald-500" />
                 Télécharger l&apos;Antivirus
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenCheckout(DEFAULT_PLAN);
-                }}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#22d07a] py-2.5 text-xs font-bold text-[#08150f]"
-              >
-                Acheter maintenant
               </button>
             </div>
           </div>
