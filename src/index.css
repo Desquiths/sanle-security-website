@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sanle-canvas: #f3f6fa;
+  --sanle-surface: #ffffff;
+  --sanle-surface-2: #f8fafc;
+  --sanle-surface-hover: #eef2f7;
+  --sanle-line: #dce4ee;
+  --sanle-line-strong: #c2cddb;
+  --sanle-accent: #10a35b;
+  --sanle-accent-text: #0b8447;
+  --sanle-ink: #0f172a;
+  --sanle-ink-2: #1e293b;
+  --sanle-ink-muted: #475569;
+  --sanle-ink-subtle: #64748b;
+}
+
+html.dark {
+  --sanle-canvas: #0e1116;
+  --sanle-surface: #171c22;
+  --sanle-surface-2: #12161c;
+  --sanle-surface-hover: #1d232b;
+  --sanle-line: #242c37;
+  --sanle-line-strong: #333d4a;
+  --sanle-accent: #22d07a;
+  --sanle-accent-text: #22d07a;
+  --sanle-ink: #f3f6f8;
+  --sanle-ink-2: #dce3ea;
+  --sanle-ink-muted: #9aa5b1;
+  --sanle-ink-subtle: #7e8a97;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--sanle-canvas);
+  --color-surface: var(--sanle-surface);
+  --color-surface-2: var(--sanle-surface-2);
+  --color-surface-hover: var(--sanle-surface-hover);
+  --color-line: var(--sanle-line);
+  --color-line-strong: var(--sanle-line-strong);
+  --color-accent: var(--sanle-accent);
+  --color-accent-text: var(--sanle-accent-text);
+  --color-ink: var(--sanle-ink);
+  --color-ink-2: var(--sanle-ink-2);
+  --color-ink-muted: var(--sanle-ink-muted);
+  --color-ink-subtle: var(--sanle-ink-subtle);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--sanle-canvas);
+    color: var(--sanle-ink);
+    font-family: var(--font-sans);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+}
+
+@keyframes sanle-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sanle-in {
+  animation: sanle-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}

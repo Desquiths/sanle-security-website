@@ -1,0 +1,52 @@
+services:
+  - type: web
+    name: sanle-security-website
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.24.0
+      # Base d'hébergement externe des installateurs (sans slash final).
+      # Vide = fichiers servis par le site depuis public/downloads/ (-> /downloads/*).
+      - key: VITE_DOWNLOADS_BASE_URL
+        sync: false
+      # Exécutable Windows (~135 Mo) hébergé en pièce jointe d'une Release GitHub
+      # (le fichier est exclu du dépôt : limite GitHub de 100 Mo par fichier).
+      # Renseignée automatiquement ci-dessous après création de la Release.
+      - key: VITE_WINDOWS_DOWNLOAD_URL
+        sync: false
+      # URL du serveur SANLE amont (console antivirus + émission de licence après paiement).
+      - key: VITE_ANTIVIRUS_SERVER_URL
+        sync: false
+      # URL publique HTTPS (optionnelle : déduite de RENDER_EXTERNAL_URL sur Render).
+      - key: PUBLIC_BASE_URL
+        sync: false
+      # --- Wave (Checkout API) : paiement direct dans l'application Wave ---
+      # Sans clé, le moyen Wave est indisponible en production.
+      - key: WAVE_API_KEY
+        sync: false
+      - key: WAVE_SIGNING_SECRET
+        sync: false
+      - key: WAVE_WEBHOOK_SECRET
+        sync: false
+      # --- Hub2 (Payment Links) : Orange Money + cartes Visa / Mastercard ---
+      # Sans clés, Orange Money et la carte sont indisponibles en production.
+      - key: HUB2_API_KEY
+        sync: false
+      - key: HUB2_MERCHANT_ID
+        sync: false
+      # sandbox ou live (les paiements réels exigent live).
+      - key: HUB2_ENVIRONMENT
+        value: sandbox
+      - key: HUB2_WEBHOOK_SECRET
+        sync: false
+      # Pays de paiement (CI par défaut) et fournisseur mobile money du lien Orange Money.
+      - key: HUB2_COUNTRY
+        value: CI
+      - key: HUB2_ORANGE_PROVIDERS
+        value: orange

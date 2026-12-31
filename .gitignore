@@ -1,0 +1,13 @@
+node_modules/
+dist/
+server.js
+data/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# L'exécutable Windows (~135 Mo) dépasse la limite GitHub de 100 Mo par fichier :
+# il est publié en pièce jointe d'une Release GitHub (voir README, « Téléchargements »).
+public/downloads/*.exe

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SANLE SECURITY — Advance Cyber Defense | Site Officiel</title>
+    <meta
+      name="description"
+      content="Site officiel de SANLE SECURITY : cyberdéfense proactive pour Windows, Linux et macOS, bouclier USB, anti-ransomware, Double VPN et télémétrie en direct."
+    />
+    <meta property="og:title" content="SANLE SECURITY — Advance Cyber Defense" />
+    <meta
+      property="og:description"
+      content="Suite de cyberdéfense de nouvelle génération pour particuliers, PME et infrastructures critiques."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('sanle_website_theme') || 'dark';
+          var isDark = theme !== 'light';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-[#22d07a]/25 selection:text-[#0b8447] dark:selection:text-[#6ee7b7]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
