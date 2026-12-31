@@ -19,7 +19,7 @@ services:
       # (le fichier est exclu du dépôt : limite GitHub de 100 Mo par fichier).
       # Renseignée automatiquement ci-dessous après création de la Release.
       - key: VITE_WINDOWS_DOWNLOAD_URL
-        sync: false
+        value: https://github.com/Desquiths/sanle-security-website/releases/download/v2.4.2/SanleSecuritySetup-2.4.2-x64.exe
       # URL du serveur SANLE amont (console antivirus + émission de licence après paiement).
       - key: VITE_ANTIVIRUS_SERVER_URL
         sync: false
