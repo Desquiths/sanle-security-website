@@ -206,23 +206,7 @@ export function WebsiteDownloadsHub() {
           </div>
         </div>
 
-        <div className="mt-12 rounded-xl border border-line bg-surface-2 p-5 text-xs text-ink-muted flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Shield className="h-5 w-5 text-emerald-500 shrink-0" />
-            <div>
-              <p className="font-semibold text-ink">Prérequis système recommandés</p>
-              <p>Processeur 64-bit · 512 Mo de RAM libre · 250 Mo d&apos;espace disque disponible</p>
-            </div>
-          </div>
-          <a
-            href={getDownloadUrl('sanle-security-project-ready-for-exe.zip')}
-            download="sanle-security-project-ready-for-exe.zip"
-            className="flex items-center gap-1.5 font-semibold text-accent-text hover:underline"
-          >
-            <FileCode className="h-4 w-4" />
-            Télécharger les sources pour compilation (.zip)
-          </a>
-        </div>
+
       </div>
     </section>
   );
